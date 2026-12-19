@@ -6,7 +6,7 @@ from app import database, models, oauth2, schemas
 router = APIRouter(tags=["Comments"])
 
 
-@router.get("/post/{post_id}/comment", response_model=list[schemas.CommentResponse])
+@router.get("/posts/{post_id}/comment", response_model=list[schemas.CommentResponse])
 def get_comments(
     post_id: int,
     db: Session = Depends(database.get_db),
@@ -32,7 +32,7 @@ def get_comments(
 
 
 @router.post(
-    "/post/{post_id}/comment",
+    "/posts/{post_id}/comment",
     response_model=schemas.CommentResponse,
     status_code=status.HTTP_201_CREATED,
 )
@@ -59,7 +59,7 @@ def post_comment(
     return new_comment
 
 
-@router.delete("/comment/{id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete("/comments/{id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_comment(
     id: int,
     db: Session = Depends(database.get_db),
